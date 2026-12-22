@@ -1,0 +1,16 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local secrets & runtime artifacts
+.env
+audit_trail.jsonl
+review_queue/
+*.log
+
+# OS / IDE files
+.vscode/
+.DS_Store
+Thumbs.db
