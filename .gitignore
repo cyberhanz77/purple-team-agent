@@ -14,3 +14,9 @@ review_queue/
 .vscode/
 .DS_Store
 Thumbs.db
+
+.pytest_cache/
+__pycache__/
+*.pyc
+.env
+.venv/

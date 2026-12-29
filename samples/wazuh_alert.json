@@ -1,0 +1,19 @@
+{
+  "id": "1735400000.12345",
+  "timestamp": "2026-12-29T10:15:00.000+0000",
+  "rule": {
+    "id": "100101",
+    "level": 10,
+    "description": "Suspicious PowerShell encoded command execution",
+    "mitre": { "id": ["T1059.001"] }
+  },
+  "agent": { "id": "001", "name": "win-lab-01" },
+  "data": {
+    "win": {
+      "eventdata": {
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "commandLine": "powershell.exe -EncodedCommand SQBFAFgA"
+      }
+    }
+  }
+}

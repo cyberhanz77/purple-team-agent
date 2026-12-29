@@ -1,5 +1,34 @@
 ﻿# Local-First Agentic Purple Team Framework
 
+A local-first purple team framework that automates SOC alert triage, Sigma rule validation, and AppSec patch verification using deterministic guardrails and local LLMs.
+
+### Dry-Run Output
+```text
+$ python main.py --dry-run
+{
+  "mode": "dry-run",
+  "alert_id": "1735400000.12345",
+  "rule_id": "100101",
+  "mitre": [
+    "T1059.001"
+  ],
+  "status": "validated"
+}
+```
+
+### Quickstart (60-Second Dry Run)
+```powershell
+git clone [https://github.com/cyberhanz77/purple-team-agent.git](https://github.com/cyberhanz77/purple-team-agent.git)
+pip install -r requirements.txt
+python main.py --dry-run
+```
+
+### Engineering Guardrails
+- **Typed Schemas:** Strict input/output validation before any tool execution.
+- **Deterministic Validators:** Automated Sigma rule syntax and Python patch checks.
+- **Static Analysis:** Integrated Semgrep scanning for AppSec track verification.
+- **Automated Tests:** Run `python -m pytest -v` to verify parsers and guardrails offline.
+
 An offline-capable, isolated multi-agent cybersecurity framework automating **AppSec vulnerability assessment (Track B)**, **live Wazuh SIEM SOC triage (Track A)**, and **deterministically verified detection/remediation drafting** on consumer hardware (NVIDIA RTX 4050 6 GB VRAM + 48 GB RAM).
 
 ## Architecture
