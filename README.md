@@ -1,4 +1,6 @@
-﻿# Local-First Agentic Purple Team Framework
+# Local-First Agentic Purple Team Framework
+
+[![CI](https://github.com/cyberhanz77/purple-team-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/cyberhanz77/purple-team-agent/actions/workflows/ci.yml)
 
 A local-first purple team framework that automates SOC alert triage, Sigma rule validation, and AppSec patch verification using deterministic guardrails and local LLMs.
 
