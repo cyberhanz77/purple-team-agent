@@ -1,8 +1,10 @@
 ﻿from __future__ import annotations
 
 import os
+
 import httpx
 from fastmcp import FastMCP
+
 from shared.guardrails import assert_allowed_target_url, log_tool_event
 
 mcp = FastMCP("defensive-soc-tools")

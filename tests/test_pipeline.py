@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
+
 import pytest
+
 from main import run_dry_run
 
 SAMPLE_PATH = Path("samples/wazuh_alert.json")

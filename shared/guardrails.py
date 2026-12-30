@@ -2,7 +2,7 @@
 
 import ipaddress
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -20,7 +20,7 @@ ALLOWED_REPO_ROOT = Path("./targets").resolve()
 def log_tool_event(agent_track: str, tool: str, params: dict, status: str) -> None:
     """Append-only JSONL audit record for every MCP tool invocation."""
     entry = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "track": agent_track,
         "tool": tool,
         "params": params,

@@ -5,12 +5,13 @@ import os
 import sys
 import time
 from typing import Literal
+
+from fastmcp.client.transports import StdioTransport
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai.models.openai import OpenAIChatModel, OpenAIChatModelSettings
 from pydantic_ai.providers.ollama import OllamaProvider
-from fastmcp.client.transports import StdioTransport
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1")
 MODEL_NAME = os.getenv("LOCAL_MODEL", "qwen3.5:4b")
