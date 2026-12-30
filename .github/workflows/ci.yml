@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,13 +13,25 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - name: Install test dependencies
-        run: python -m pip install pytest
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest ruff
+
+      - name: Lint with Ruff (excluding intentional vuln targets)
+        run: python -m ruff check agents mcp_servers shared evals tests
+
       - name: Run dry-run smoke test
         run: python main.py --dry-run
-      - name: Run unit tests
+
+      - name: Run offline guardrail and validator unit tests
         run: python -m pytest -v

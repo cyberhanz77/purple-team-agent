@@ -1,13 +1,14 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import asyncio
 import json
 import os
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
+
 import httpx
 import yaml
 from pydantic import BaseModel, Field
@@ -168,7 +169,7 @@ def build_sigma_yaml(draft: SigmaRuleDraft, rule_uuid: str, today: str) -> str:
 def emit_purple_team_telemetry(summary: str, findings: list[str]) -> str:
     """Fallback bridge: index a simulated detection event into Wazuh when not using the live Nginx proxy."""
     assert_allowed_target_url(WAZUH_INDEXER_URL)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "+0000"
+    now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "+0000"
     matched_path = "/api-docs/swagger.yaml" if any("swagger" in f.lower() for f in findings) else "/"
 
     doc = {
@@ -200,7 +201,7 @@ def emit_purple_team_telemetry(summary: str, findings: list[str]) -> str:
 async def draft_and_verify_sigma(appsec_json: str, soc_json: str, tier: Literal["fast", "reasoning"] = "reasoning") -> tuple[str, dict]:
     model, settings, _ = get_tier(tier, "sigma_draft")
     rule_uuid = str(uuid.uuid4())
-    today = datetime.now(timezone.utc).strftime("%Y/%m/%d")
+    today = datetime.now(UTC).strftime("%Y/%m/%d")
     prompt = (
         "Design a web access log Sigma detection rule to catch unauthorized API/Swagger probing "
         f"based on these confirmed AppSec findings:\n{appsec_json}\n\nSOC triage context:\n{soc_json}"
@@ -255,7 +256,7 @@ async def draft_and_verify_patch(source_code: str, findings: list[str], tier: Li
 
 async def run_closed_loop() -> None:
     REVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     t_start = time.perf_counter()
 
     print(
@@ -315,9 +316,13 @@ async def run_closed_loop() -> None:
     if draft_tier == "reasoning":
         try:
             ollama_root = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1").removesuffix("/v1").rstrip("/")
-            httpx.post(f"{ollama_root}/api/generate", json={"model": FAST_MODEL_NAME, "keep_alive": 0}, timeout=10.0)
-        except Exception:
-            pass
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                await client.post(
+                    f"{ollama_root}/api/generate",
+                    json={"model": FAST_MODEL_NAME, "keep_alive": 0},
+                )
+        except httpx.HTTPError as exc:
+            print(f"  [router] Skipping VRAM unload for {FAST_MODEL_NAME}: {exc}")
 
     t4 = time.perf_counter()
     print(f"[4/4] Router decision: tier={draft_tier} ({tier_label}) | reason: {reason}")

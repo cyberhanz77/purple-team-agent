@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import ast
 import json
@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import uuid
 from pathlib import Path
+
 import yaml
 from sigma.backends.opensearch import OpensearchLuceneBackend
 from sigma.collection import SigmaCollection
@@ -99,7 +100,7 @@ def validate_sigma_yaml(yaml_text: str) -> dict:
         queries = backend.convert(collection)
         if not queries:
             errors.append("pySigma produced no OpenSearch Lucene queries.")
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - return structured validation errors
         errors.append(f"pySigma validation/conversion failed: {exc}")
 
     return {
